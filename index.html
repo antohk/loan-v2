@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宁心贷款 | Lily Home Loans – Lily Ning NMLS #2476574</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1EAA6E;
+  --green-dark: #178A58;
+  --green-light: #E8F8F0;
+  --green-mid: #C2EDD8;
+  --black: #0E0E0E;
+  --gray-1: #1C1C1C;
+  --gray-2: #444;
+  --gray-3: #777;
+  --gray-4: #AAA;
+  --gray-5: #E5E5E5;
+  --gray-6: #F5F5F5;
+  --white: #FFFFFF;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Sora', 'Noto Sans SC', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── LANG BAR ── */
+.lang-bar {
+  background: var(--gray-6);
+  border-bottom: 1px solid var(--gray-5);
+  padding: 7px 48px;
+  display: flex; justify-content: flex-end; gap: 6px;
+  font-size: 12px;
+}
+.lang-btn {
+  padding: 3px 12px;
+  border: 1px solid var(--gray-5);
+  background: var(--white);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: 'Sora', sans-serif;
+  color: var(--gray-2);
+  transition: all .2s;
+}
+.lang-btn.active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-5);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+}
+.logo {
+  display: flex; align-items: baseline; gap: 10px;
+}
+.logo-main {
+  font-size: 20px; font-weight: 700;
+  color: var(--black); letter-spacing: -.3px;
+}
+.logo-main span { color: var(--green); }
+.logo-sub {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px; color: var(--gray-3);
+  letter-spacing: 2px;
+}
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a {
+  color: var(--gray-2); font-size: 14px; font-weight: 400;
+  text-decoration: none; transition: color .2s;
+}
+.nav-links a:hover { color: var(--black); }
+.nav-cta {
+  background: var(--green) !important;
+  color: var(--white) !important;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+.nav-cta:hover { background: var(--green-dark) !important; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--white);
+  padding: 80px 48px 0;
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: start;
+  min-height: 88vh;
+}
+.hero-left { padding-top: 20px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 12px; font-weight: 500;
+  padding: 6px 14px; border-radius: 20px;
+  margin-bottom: 28px; letter-spacing: .3px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--green); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(1.4); }
+}
+.hero-h1 {
+  font-size: clamp(36px, 4.5vw, 54px);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -1px; margin-bottom: 10px;
+}
+.hero-h1-cn {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 300; color: var(--gray-3);
+  letter-spacing: 3px; margin-bottom: 24px;
+}
+.hero-desc {
+  font-size: 16px; color: var(--gray-2);
+  line-height: 1.75; margin-bottom: 10px; max-width: 480px;
+}
+.hero-desc-cn {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 14px; color: var(--gray-3);
+  line-height: 2; margin-bottom: 40px; max-width: 480px;
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+.btn-green {
+  background: var(--green);
+  color: var(--white);
+  padding: 14px 28px; border-radius: 10px;
+  font-size: 15px; font-weight: 600;
+  border: none; cursor: pointer; text-decoration: none;
+  display: inline-block; transition: all .2s;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -.2px;
+}
+.btn-green:hover { background: var(--green-dark); transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent;
+  color: var(--black);
+  padding: 14px 28px; border-radius: 10px;
+  font-size: 15px; font-weight: 500;
+  border: 1.5px solid var(--gray-5);
+  cursor: pointer; text-decoration: none;
+  display: inline-block; transition: all .2s;
+  font-family: 'Sora', sans-serif;
+}
+.btn-ghost:hover { border-color: var(--black); }
+.hero-trust {
+  display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--gray-3);
+}
+.trust-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+
+/* ── CALCULATOR (right side of hero) ── */
+.calc-card {
+  background: var(--white);
+  border: 1.5px solid var(--gray-5);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: var(--shadow-lg);
+  position: sticky; top: 100px;
+}
+.calc-title {
+  font-size: 18px; font-weight: 700; margin-bottom: 4px;
+}
+.calc-subtitle {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 12px; color: var(--gray-3); letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+/* tabs */
+.calc-tabs { display: flex; gap: 4px; background: var(--gray-6); border-radius: 8px; padding: 4px; margin-bottom: 24px; }
+.calc-tab {
+  flex: 1; padding: 8px 4px; border: none; background: transparent;
+  border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;
+  color: var(--gray-3); transition: all .2s; font-family: 'Sora', sans-serif;
+}
+.calc-tab.active { background: var(--white); color: var(--black); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+/* slider group */
+.slider-group { margin-bottom: 20px; }
+.slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.slider-label { font-size: 13px; color: var(--gray-2); font-weight: 500; }
+.slider-val {
+  font-size: 15px; font-weight: 700; color: var(--black);
+  background: var(--gray-6); padding: 3px 10px; border-radius: 6px;
+  min-width: 80px; text-align: center;
+}
+input[type=range] {
+  -webkit-appearance: none; width: 100%; height: 4px;
+  background: var(--gray-5); border-radius: 2px; outline: none;
+  accent-color: var(--green);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--green);
+  cursor: pointer; border: 3px solid var(--white);
+  box-shadow: 0 0 0 1.5px var(--green);
+}
+
+/* result */
+.calc-result {
+  background: var(--green-light);
+  border-radius: 12px; padding: 20px 24px;
+  margin: 20px 0; text-align: center;
+}
+.result-label { font-size: 12px; color: var(--green-dark); font-weight: 500; letter-spacing: .5px; margin-bottom: 4px; }
+.result-num {
+  font-size: 38px; font-weight: 700; color: var(--green-dark);
+  letter-spacing: -1px; line-height: 1;
+}
+.result-sub { font-size: 12px; color: var(--green-dark); opacity: .7; margin-top: 4px; }
+.result-breakdown {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px;
+}
+.rb-item { background: var(--white); border-radius: 8px; padding: 10px 8px; text-align: center; }
+.rb-val { font-size: 14px; font-weight: 700; color: var(--black); }
+.rb-key { font-size: 10px; color: var(--gray-3); margin-top: 2px; }
+
+.calc-cta {
+  width: 100%; background: var(--black); color: var(--white);
+  border: none; padding: 14px; border-radius: 10px; font-size: 15px;
+  font-weight: 600; cursor: pointer; transition: all .2s;
+  font-family: 'Sora', sans-serif; letter-spacing: -.2px; margin-top: 8px;
+}
+.calc-cta:hover { background: var(--green); }
+.calc-note { text-align: center; font-size: 11px; color: var(--gray-4); margin-top: 10px; }
+
+/* ── LOGO STRIP ── */
+.strip {
+  border-top: 1px solid var(--gray-5);
+  border-bottom: 1px solid var(--gray-5);
+  padding: 24px 48px; margin-top: 80px;
+  overflow: hidden; background: var(--gray-6);
+}
+.strip-inner {
+  display: flex; gap: 48px; align-items: center;
+  justify-content: center; flex-wrap: wrap;
+}
+.strip-label { font-size: 12px; color: var(--gray-3); letter-spacing: 1px; white-space: nowrap; }
+.lender-pill {
+  font-size: 13px; font-weight: 600; color: var(--gray-3);
+  letter-spacing: -.2px; white-space: nowrap;
+}
+
+/* ── SECTIONS ── */
+.section { padding: 96px 48px; max-width: 1200px; margin: 0 auto; }
+.section-tag {
+  font-size: 12px; font-weight: 600; color: var(--green);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;
+}
+.section-h2 {
+  font-size: clamp(28px, 3vw, 40px); font-weight: 700;
+  letter-spacing: -1px; line-height: 1.15; margin-bottom: 8px;
+}
+.section-h2-cn {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 15px; color: var(--gray-3); letter-spacing: 2px; margin-bottom: 20px;
+}
+.section-body { font-size: 15px; color: var(--gray-2); line-height: 1.8; max-width: 560px; }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: center; }
+.about-photo {
+  aspect-ratio: 4/5;
+  background: var(--gray-6);
+  border-radius: 20px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px;
+  border: 1.5px solid var(--gray-5);
+  position: relative;
+}
+.photo-avatar {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: var(--green-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px; font-weight: 700; color: var(--green-dark);
+}
+.about-photo p { font-size: 13px; color: var(--gray-4); }
+.photo-badge {
+  position: absolute; bottom: 24px; left: 24px;
+  background: var(--white); border-radius: 12px;
+  padding: 12px 16px; box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 10px;
+}
+.badge-dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; flex-shrink: 0; }
+.badge-text { font-size: 12px; font-weight: 600; }
+.badge-sub { font-size: 11px; color: var(--gray-3); }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.tag {
+  font-size: 12px; font-weight: 500;
+  background: var(--gray-6); color: var(--gray-2);
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--gray-5);
+}
+.tag.green { background: var(--green-light); color: var(--green-dark); border-color: var(--green-mid); }
+
+/* ── SERVICES ── */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.svc-card {
+  border: 1.5px solid var(--gray-5); border-radius: 16px;
+  padding: 28px 24px; transition: all .25s; cursor: default;
+  background: var(--white);
+}
+.svc-card:hover { border-color: var(--green); box-shadow: var(--shadow); transform: translateY(-3px); }
+.svc-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--green-light); display: flex; align-items: center;
+  justify-content: center; font-size: 20px; margin-bottom: 18px;
+}
+.svc-en { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.svc-cn { font-family: 'Noto Sans SC', sans-serif; font-size: 12px; color: var(--green); letter-spacing: 1px; margin-bottom: 12px; }
+.svc-desc { font-size: 13px; color: var(--gray-2); line-height: 1.75; }
+
+/* ── WHY ── */
+.why-bg { background: var(--black); padding: 96px 48px; }
+.why-inner { max-width: 1200px; margin: 0 auto; }
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+.why-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 28px 22px;
+  transition: all .25s;
+}
+.why-card:hover { background: rgba(30,170,110,0.08); border-color: rgba(30,170,110,0.3); }
+.why-num {
+  font-size: 12px; font-weight: 700; color: var(--green);
+  letter-spacing: 2px; margin-bottom: 16px;
+}
+.why-h { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.why-cn { font-family: 'Noto Sans SC', sans-serif; font-size: 12px; color: rgba(30,170,110,.8); letter-spacing: 1px; margin-bottom: 10px; }
+.why-p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.75; }
+
+/* ── PROCESS ── */
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; position: relative; }
+.process-grid::after {
+  content: '';
+  position: absolute; top: 28px; left: 14%; right: 14%; height: 1.5px;
+  background: linear-gradient(90deg, var(--green), var(--green-mid), var(--gray-5));
+}
+.proc-step { text-align: center; padding: 0 12px; }
+.proc-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: var(--green);
+  margin: 0 auto 18px; position: relative; z-index: 2;
+}
+.proc-en { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.proc-cn { font-family: 'Noto Sans SC', sans-serif; font-size: 11px; color: var(--green); letter-spacing: 1px; margin-bottom: 8px; }
+.proc-p { font-size: 12px; color: var(--gray-3); line-height: 1.7; }
+
+/* ── TESTIMONIALS ── */
+.testi-section { background: var(--gray-6); padding: 96px 48px; }
+.testi-inner { max-width: 1200px; margin: 0 auto; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.testi-card {
+  background: var(--white); border-radius: 16px;
+  padding: 28px; border: 1.5px solid var(--gray-5);
+}
+.stars { color: #FFB800; font-size: 14px; letter-spacing: 3px; margin-bottom: 14px; }
+.testi-text {
+  font-size: 14px; color: var(--gray-2); line-height: 1.8;
+  margin-bottom: 20px; font-style: italic;
+}
+.testi-author { font-weight: 600; font-size: 14px; }
+.testi-loc { font-size: 12px; color: var(--gray-3); margin-top: 2px; }
+
+/* ── CONTACT ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.contact-h { font-size: clamp(26px,3vw,38px); font-weight: 700; letter-spacing: -1px; line-height: 1.15; margin-bottom: 8px; }
+.contact-cn { font-family: 'Noto Sans SC', sans-serif; font-size: 14px; color: var(--gray-3); letter-spacing: 2px; margin-bottom: 28px; }
+.contact-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+.c-icon {
+  width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px;
+  background: var(--green-light); display: flex; align-items: center;
+  justify-content: center; font-size: 18px;
+}
+.c-label { font-size: 11px; color: var(--gray-3); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 2px; }
+.c-val { font-size: 15px; font-weight: 600; color: var(--black); }
+.c-val a { color: inherit; text-decoration: none; }
+.license-box {
+  background: var(--gray-6); border-radius: 12px;
+  padding: 16px 20px; margin-top: 28px;
+  font-size: 12px; color: var(--gray-2); line-height: 1.8;
+  border: 1px solid var(--gray-5);
+}
+.license-box strong { color: var(--black); }
+
+.cf-box {
+  background: var(--white); border: 1.5px solid var(--gray-5);
+  border-radius: 20px; padding: 36px;
+  box-shadow: var(--shadow);
+}
+.cf-h { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.cf-sub { font-size: 13px; color: var(--gray-3); margin-bottom: 28px; }
+.cf-row { margin-bottom: 16px; }
+.cf-row label { display: block; font-size: 11px; font-weight: 600; color: var(--gray-2); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 7px; }
+.cf-row input, .cf-row select, .cf-row textarea {
+  width: 100%; border: 1.5px solid var(--gray-5);
+  padding: 12px 14px; font-size: 14px; border-radius: 10px;
+  outline: none; font-family: 'Sora', sans-serif;
+  transition: border .2s; background: var(--white); color: var(--black);
+}
+.cf-row input:focus, .cf-row select:focus, .cf-row textarea:focus { border-color: var(--green); }
+.cf-row textarea { height: 88px; resize: none; }
+.cf-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cf-submit {
+  width: 100%; background: var(--green); color: var(--white);
+  border: none; padding: 15px; font-size: 15px; font-weight: 700;
+  border-radius: 10px; cursor: pointer; font-family: 'Sora', sans-serif;
+  letter-spacing: -.2px; transition: all .2s; margin-top: 4px;
+}
+.cf-submit:hover { background: var(--green-dark); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); padding: 64px 48px 32px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-logo-main { font-size: 22px; font-weight: 700; color: var(--white); }
+.footer-logo-main span { color: var(--green); }
+.footer-logo-sub { font-family: 'Noto Sans SC', sans-serif; font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 2px; margin-top: 4px; margin-bottom: 16px; }
+.footer-desc { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.8; max-width: 260px; }
+.footer-col h5 { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+.footer-col a { display: block; color: rgba(255,255,255,0.4); font-size: 13px; text-decoration: none; margin-bottom: 10px; transition: color .2s; }
+.footer-col a:hover { color: var(--green); }
+.footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.25); line-height: 1.7; }
+.footer-bottom strong { color: rgba(255,255,255,0.45); }
+
+/* float */
+.float-btn {
+  position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  background: var(--green); color: var(--white);
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; text-decoration: none; box-shadow: 0 4px 20px rgba(30,170,110,0.4);
+  transition: transform .2s;
+}
+.float-btn:hover { transform: scale(1.1); }
+
+/* mobile */
+@media(max-width:900px){
+  nav,section,.hero,.section,.strip{ padding-left:20px;padding-right:20px; }
+  .hero{ grid-template-columns:1fr;padding-top:40px;min-height:auto; }
+  .calc-card{ position:static; }
+  .about-grid,.contact-grid{ grid-template-columns:1fr;gap:40px; }
+  .services-grid,.why-grid,.testi-grid{ grid-template-columns:1fr; }
+  .process-grid{ grid-template-columns:1fr 1fr; }
+  .footer-top{ grid-template-columns:1fr 1fr; }
+  .why-bg,.testi-section,.footer,.lang-bar{ padding-left:20px;padding-right:20px; }
+}
+
+/* lang switch */
+span.bi-cn { display:none; font-family:'Noto Sans SC',sans-serif; }
+body.lang-cn span.bi-cn { display:inline; }
+body.lang-cn span.bi-en { display:none; }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')" id="btn-en">English</button>
+  <button class="lang-btn" onclick="setLang('cn')" id="btn-cn">中文</button>
+</div>
+
+<nav>
+  <div class="logo">
+    <div>
+      <div class="logo-main">Lily <span>Home</span> Loans</div>
+      <div class="logo-sub">宁 心 贷 款</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services"><span class="bi-en">Loan Programs</span><span class="bi-cn">贷款项目</span></a>
+    <a href="#about"><span class="bi-en">About Lily</span><span class="bi-cn">关于我</span></a>
+    <a href="#process"><span class="bi-en">How It Works</span><span class="bi-cn">申请流程</span></a>
+    <a href="#contact"><span class="bi-en">Contact</span><span class="bi-cn">联系我</span></a>
+    <a href="#contact" class="nav-cta"><span class="bi-en">Get Pre-Approved</span><span class="bi-cn">免费预批</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="bi-en">Licensed · California & All 50 States</span>
+      <span class="bi-cn">持牌贷款专员 · 加州及全美50州</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="bi-en">The smarter way<br>to get a mortgage.</span>
+      <span class="bi-cn">更聪明<br>的贷款方式</span>
+    </h1>
+    <div class="hero-h1-cn">
+      <span class="bi-en">安心置业，宁心贷款</span>
+      <span class="bi-cn">Lily Home Loans</span>
+    </div>
+    <p class="hero-desc">
+      <span class="bi-en">Expert, bilingual mortgage guidance from Lily Ning. Conventional, FHA, Jumbo, Non-QM & foreign national loans — all in one place.</span>
+      <span class="bi-cn">专业持牌顾问 Lily Ning 为您提供全程中英双语服务。传统贷款、不查收入、外国人贷款，一站解决。</span>
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-green">
+        <span class="bi-en">Start My Application</span>
+        <span class="bi-cn">开始申请</span>
+      </a>
+      <a href="#services" class="btn-ghost">
+        <span class="bi-en">Explore Loans</span>
+        <span class="bi-cn">查看贷款项目</span>
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-dot"></div><span class="bi-en">No credit pull to start</span><span class="bi-cn">不影响信用分</span></div>
+      <div class="trust-item"><div class="trust-dot"></div><span class="bi-en">24hr pre-approval</span><span class="bi-cn">24小时预批</span></div>
+      <div class="trust-item"><div class="trust-dot"></div><span class="bi-en">500+ loans closed</span><span class="bi-cn">500+成功案例</span></div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="calc-card" id="calc">
+    <div class="calc-title">Mortgage Calculator</div>
+    <div class="calc-subtitle">贷款月供计算器</div>
+
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="setCalcTab('buy',this)">
+        <span class="bi-en">Purchase</span><span class="bi-cn">购房</span>
+      </button>
+      <button class="calc-tab" onclick="setCalcTab('refi',this)">
+        <span class="bi-en">Refinance</span><span class="bi-cn">重贷</span>
+      </button>
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-header">
+        <div class="slider-label"><span class="bi-en">Home Price</span><span class="bi-cn">房价</span></div>
+        <div class="slider-val" id="val-price">$800,000</div>
+      </div>
+      <input type="range" min="200000" max="3000000" step="10000" value="800000" id="sl-price" oninput="calcUpdate()">
+    </div>
+
+    <div class="slider-group" id="dp-group">
+      <div class="slider-header">
+        <div class="slider-label"><span class="bi-en">Down Payment</span><span class="bi-cn">首付</span></div>
+        <div class="slider-val" id="val-dp">20% · $160,000</div>
+      </div>
+      <input type="range" min="3" max="50" step="1" value="20" id="sl-dp" oninput="calcUpdate()">
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-header">
+        <div class="slider-label"><span class="bi-en">Interest Rate</span><span class="bi-cn">贷款利率</span></div>
+        <div class="slider-val" id="val-rate">6.75%</div>
+      </div>
+      <input type="range" min="4.0" max="10.0" step="0.05" value="6.75" id="sl-rate" oninput="calcUpdate()">
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-header">
+        <div class="slider-label"><span class="bi-en">Loan Term</span><span class="bi-cn">还款年限</span></div>
+        <div class="slider-val" id="val-term">30 years</div>
+      </div>
+      <input type="range" min="10" max="30" step="5" value="30" id="sl-term" oninput="calcUpdate()">
+    </div>
+
+    <div class="calc-result">
+      <div class="result-label"><span class="bi-en">ESTIMATED MONTHLY PAYMENT</span><span class="bi-cn">预计每月还款</span></div>
+      <div class="result-num" id="res-monthly">$4,153</div>
+      <div class="result-sub"><span class="bi-en">principal + interest</span><span class="bi-cn">本金 + 利息</span></div>
+    </div>
+
+    <div class="result-breakdown">
+      <div class="rb-item">
+        <div class="rb-val" id="res-loan">$640K</div>
+        <div class="rb-key"><span class="bi-en">Loan Amount</span><span class="bi-cn">贷款金额</span></div>
+      </div>
+      <div class="rb-item">
+        <div class="rb-val" id="res-total">$856K</div>
+        <div class="rb-key"><span class="bi-en">Total Interest</span><span class="bi-cn">总利息</span></div>
+      </div>
+      <div class="rb-item">
+        <div class="rb-val" id="res-ltv">80%</div>
+        <div class="rb-key">LTV</div>
+      </div>
+    </div>
+
+    <button class="calc-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <span class="bi-en">Get My Exact Rate →</span>
+      <span class="bi-cn">获取精准利率 →</span>
+    </button>
+    <div class="calc-note"><span class="bi-en">Estimate only · Actual rates vary</span><span class="bi-cn">仅供参考 · 实际利率以审批为准</span></div>
+  </div>
+</div>
+</div>
+
+<!-- LENDER STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-label"><span class="bi-en">ACCESS TO 50+ LENDERS</span><span class="bi-cn">合作50+贷款机构</span></div>
+    <span class="lender-pill">Chase</span>
+    <span class="lender-pill">Wells Fargo</span>
+    <span class="lender-pill">UWM</span>
+    <span class="lender-pill">Pennymac</span>
+    <span class="lender-pill">Freedom Mortgage</span>
+    <span class="lender-pill">loanDepot</span>
+    <span class="lender-pill">+ More</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="about-grid">
+    <div class="about-photo">
+      <div class="photo-avatar">L</div>
+      <p style="font-size:13px;color:var(--gray-4);">Add your photo here</p>
+      <div class="photo-badge">
+        <div class="badge-dot"></div>
+        <div>
+          <div class="badge-text">NMLS #2476574</div>
+          <div class="badge-sub">Licensed Loan Originator</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">About · 关于我</div>
+      <h2 class="section-h2">Hi, I'm Lily Ning<br><span style="color:var(--green);">宁 心</span></h2>
+      <div class="section-h2-cn">您的专属贷款顾问</div>
+      <p class="section-body" style="margin-bottom:16px;">
+        <span class="bi-en">As a licensed mortgage loan originator under New Dream Funding, I specialize in helping clients — especially Chinese-American families and international buyers — navigate the U.S. mortgage process with confidence and clarity.</span>
+        <span class="bi-cn">作为 New Dream Funding 旗下持牌贷款专员，我专注于帮助华人家庭和海外买家在美国顺利实现购房梦想，提供全程中英双语专业服务。</span>
+      </p>
+      <p class="section-body">
+        <span class="bi-en">Whether you're a first-time buyer, a self-employed professional, or an international investor — I'll find the right loan for your situation.</span>
+        <span class="bi-cn">无论是首次购房、自雇人士还是海外投资者，我都能为您找到最适合的贷款方案。</span>
+      </p>
+      <div class="about-tags">
+        <span class="tag green">NMLS #2476574</span>
+        <span class="tag green">New Dream Funding</span>
+        <span class="tag">CA Licensed</span>
+        <span class="tag">中英双语</span>
+        <span class="tag">Bilingual</span>
+        <span class="tag">All 50 States</span>
+      </div>
+      <a href="#contact" class="btn-green">
+        <span class="bi-en">Work With Lily</span>
+        <span class="bi-cn">与我合作</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div style="background:var(--gray-6);padding:96px 0;">
+<div class="section" id="services" style="padding-top:0;padding-bottom:0;">
+  <div class="section-tag">Loan Programs · 贷款项目</div>
+  <h2 class="section-h2">Solutions for every buyer</h2>
+  <div class="section-h2-cn">适合每一位买家的贷款方案</div>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-icon">🏠</div><div class="svc-en">Conventional Loan</div><div class="svc-cn">传统贷款</div><p class="svc-desc">Standard loans with competitive rates. Down payment from 3%. 常规购房首付低至3%。</p></div>
+    <div class="svc-card"><div class="svc-icon">📋</div><div class="svc-en">No-Income / Non-QM</div><div class="svc-cn">不查收入贷款</div><p class="svc-desc">No tax returns needed. Bank statement & P&L loans. Perfect for self-employed. 无需税表，自雇人士首选。</p></div>
+    <div class="svc-card"><div class="svc-icon">🌏</div><div class="svc-en">Foreign National Loan</div><div class="svc-cn">外国人贷款</div><p class="svc-desc">No green card required. Open to international buyers & visa holders. 无需绿卡，外国人可申请。</p></div>
+    <div class="svc-card"><div class="svc-icon">💎</div><div class="svc-en">Jumbo Loan</div><div class="svc-cn">大额贷款</div><p class="svc-desc">For high-value properties above conforming limits. Flexible terms. 高价值房产专属，灵活条件。</p></div>
+    <div class="svc-card"><div class="svc-icon">🔄</div><div class="svc-en">Refinance & Cash Out</div><div class="svc-cn">重贷 / 套现</div><p class="svc-desc">Lower your rate or unlock home equity. 降低利率，释放房屋净值。</p></div>
+    <div class="svc-card"><div class="svc-icon">🏗️</div><div class="svc-en">DSCR Investment Loan</div><div class="svc-cn">投资房贷款</div><p class="svc-desc">Qualify on rental income, not personal income. For real estate investors. 以租金收入申请，适合投资者。</p></div>
+  </div>
+</div>
+</div>
+
+<!-- WHY LILY -->
+<div class="why-bg">
+  <div class="why-inner">
+    <div class="section-tag" style="color:var(--green);">Why Lily · 为何选择宁心</div>
+    <h2 class="section-h2" style="color:var(--white);">Your unfair advantage</h2>
+    <div class="section-h2-cn" style="color:rgba(255,255,255,0.35);">选择宁心，选择专业</div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">01</div><div class="why-h">Bilingual Service</div><div class="why-cn">中英双语</div><p class="why-p">Full support in English and Mandarin. No miscommunication, no stress. 全程中英双语，零沟通障碍。</p></div>
+      <div class="why-card"><div class="why-num">02</div><div class="why-h">50+ Lender Network</div><div class="why-cn">50+合作机构</div><p class="why-p">I shop lenders so you don't have to. Best rate, best terms for your situation. 对比多家银行，锁定最优利率。</p></div>
+      <div class="why-card"><div class="why-num">03</div><div class="why-h">24hr Pre-Approval</div><div class="why-cn">24小时预批</div><p class="why-p">Fast, reliable pre-approval letters. Win in competitive markets. 快速预批，竞争激烈市场取胜。</p></div>
+      <div class="why-card"><div class="why-num">04</div><div class="why-h">Non-Traditional OK</div><div class="why-cn">欢迎非传统申请</div><p class="why-p">Self-employed, foreign nationals, investors — I have solutions for all. 自雇、外国人、投资者均有方案。</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="section" id="process">
+  <div style="text-align:center;">
+    <div class="section-tag" style="text-align:center;">Process · 申请流程</div>
+    <h2 class="section-h2" style="text-align:center;">Get your loan in 4 steps</h2>
+    <div class="section-h2-cn" style="text-align:center;">简单4步，轻松获批</div>
+  </div>
+  <div class="process-grid">
+    <div class="proc-step"><div class="proc-circle">1</div><div class="proc-en">Free Consult</div><div class="proc-cn">免费咨询</div><p class="proc-p">We review your goals and find the best loan options. 分析需求，制定方案。</p></div>
+    <div class="proc-step"><div class="proc-circle">2</div><div class="proc-en">Pre-Approval</div><div class="proc-cn">申请预批</div><p class="proc-p">Submit docs, get approved in 24 hours. 提交资料，24小时预批。</p></div>
+    <div class="proc-step"><div class="proc-circle">3</div><div class="proc-en">Processing</div><div class="proc-cn">贷款审核</div><p class="proc-p">I handle all paperwork and lender communication. 全程跟进，代您沟通。</p></div>
+    <div class="proc-step"><div class="proc-circle">4</div><div class="proc-en">Close & Move In!</div><div class="proc-cn">过户入住</div><p class="proc-p">Sign docs, get keys, celebrate! 签署文件，乔迁之喜！</p></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testi-section">
+  <div class="testi-inner">
+    <div class="section-tag">Reviews · 客户评价</div>
+    <h2 class="section-h2">What clients are saying</h2>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"Lily made the whole mortgage process effortless. She explained everything clearly in Chinese and got us an amazing rate. Highly recommend!"</p><div class="testi-author">Jessica & Michael Wang</div><div class="testi-loc">San Gabriel Valley, CA</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"作为外国人申请贷款，我以为会很难。但宁心全程帮我处理，两周内就拿到了批准，太感谢了！"</p><div class="testi-author">陈先生</div><div class="testi-loc">Arcadia, CA</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"I'm self-employed and was turned down by two banks. Lily found me a bank statement loan and we closed in 3 weeks. She's incredible!"</p><div class="testi-author">David Liu</div><div class="testi-loc">Irvine, CA</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag">Contact · 联系我</div>
+      <h2 class="contact-h"><span class="bi-en">Let's find your<br><span style="color:var(--green);">perfect loan.</span></span><span class="bi-cn">开启您的<br><span style="color:var(--green);">购房之旅</span></span></h2>
+      <div class="contact-cn"><span class="bi-en">免费咨询，不影响信用分</span><span class="bi-cn">Free consultation · No credit pull</span></div>
+      <div class="contact-item"><div class="c-icon">📞</div><div><div class="c-label">Phone / WeChat · 电话/微信</div><div class="c-val"><a href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a></div></div></div>
+      <div class="contact-item"><div class="c-icon">✉️</div><div><div class="c-label">Email · 邮件</div><div class="c-val"><a href="mailto:lily@lilyhomeloans.com">lily@lilyhomeloans.com</a></div></div></div>
+      <div class="contact-item"><div class="c-icon">🕐</div><div><div class="c-label">Hours · 工作时间</div><div class="c-val">Mon–Sat 9AM–7PM</div></div></div>
+      <div class="license-box">
+        <strong>Lily Ning</strong> · NMLS #2476574<br>
+        Licensed Mortgage Loan Originator<br>
+        Under <strong>New Dream Funding</strong> · Equal Housing Lender 🏠
+      </div>
+    </div>
+    <div class="cf-box">
+      <div class="cf-h"><span class="bi-en">Get a Free Quote</span><span class="bi-cn">免费获取报价</span></div>
+      <div class="cf-sub"><span class="bi-en">Hear back within 24 hours · No obligation</span><span class="bi-cn">24小时内回复 · 无任何义务</span></div>
+      <div class="cf-2col">
+        <div class="cf-row"><label><span class="bi-en">First Name</span><span class="bi-cn">名字</span></label><input type="text" placeholder="First name"></div>
+        <div class="cf-row"><label><span class="bi-en">Last Name</span><span class="bi-cn">姓氏</span></label><input type="text" placeholder="Last name"></div>
+      </div>
+      <div class="cf-row"><label><span class="bi-en">Phone</span><span class="bi-cn">电话</span></label><input type="tel" placeholder="(XXX) XXX-XXXX"></div>
+      <div class="cf-row"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+      <div class="cf-row">
+        <label><span class="bi-en">Loan Purpose</span><span class="bi-cn">贷款目的</span></label>
+        <select>
+          <option>Purchase · 购房</option>
+          <option>Refinance · 重贷</option>
+          <option>Cash Out · 套现</option>
+          <option>Investment · 投资房</option>
+        </select>
+      </div>
+      <div class="cf-row">
+        <label><span class="bi-en">Estimated Price</span><span class="bi-cn">房价估计</span></label>
+        <select>
+          <option>Under $500K · 50万以下</option>
+          <option>$500K–$800K</option>
+          <option>$800K–$1.2M</option>
+          <option>Over $1.2M · 120万以上</option>
+        </select>
+      </div>
+      <div class="cf-row"><label><span class="bi-en">Message (optional)</span><span class="bi-cn">留言（选填）</span></label><textarea placeholder="Tell me about your situation..."></textarea></div>
+      <button class="cf-submit" onclick="alert('Thank you! / 感谢您的咨询！\nLily will contact you within 24 hours.\n宁心将在24小时内联系您。')">
+        <span class="bi-en">Send Message →</span><span class="bi-cn">发送咨询 →</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-main">Lily <span>Home</span> Loans</div>
+      <div class="footer-logo-sub">宁 心 贷 款</div>
+      <div class="footer-desc">Your trusted bilingual mortgage advisor. Helping families achieve homeownership across all 50 states. 专业中英双语贷款服务。</div>
+    </div>
+    <div class="footer-col">
+      <h5>Loans · 贷款</h5>
+      <a href="#">Conventional · 传统</a>
+      <a href="#">No-Income · 不查收入</a>
+      <a href="#">Foreign National · 外国人</a>
+      <a href="#">Jumbo · 大额</a>
+      <a href="#">DSCR · 投资房</a>
+    </div>
+    <div class="footer-col">
+      <h5>Tools · 工具</h5>
+      <a href="#calc">Mortgage Calculator</a>
+      <a href="#">Rate Check</a>
+      <a href="#">Pre-Approval</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact · 联系</h5>
+      <a href="#">(XXX) XXX-XXXX</a>
+      <a href="#">lily@lilyhomeloans.com</a>
+      <a href="#">WeChat · 微信</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p><strong>Lily Ning</strong> NMLS #2476574 · New Dream Funding · Equal Housing Lender · © 2025 Lily Home Loans 宁心贷款</p>
+    <p style="font-size:11px;">This is not a commitment to lend. Subject to credit and property approval.</p>
+  </div>
+</footer>
+
+<a class="float-btn" href="#contact" title="Contact Lily">💬</a>
+
+<script>
+function setLang(lang){
+  document.body.classList.toggle('lang-cn', lang==='cn');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-cn').classList.toggle('active', lang==='cn');
+  document.querySelectorAll('.bi-en').forEach(e=>e.style.display=lang==='cn'?'none':'');
+  document.querySelectorAll('.bi-cn').forEach(e=>e.style.display=lang==='cn'?'':'none');
+  document.getElementById('val-term').textContent = document.getElementById('sl-term').value + (lang==='cn'?' 年':' years');
+}
+
+function setCalcTab(type, btn){
+  document.querySelectorAll('.calc-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('dp-group').style.display = type==='buy' ? '' : 'none';
+  calcUpdate();
+}
+
+function fmt(n){
+  if(n>=1000000) return '$'+(n/1000000).toFixed(2)+'M';
+  if(n>=1000) return '$'+(n/1000).toFixed(0)+'K';
+  return '$'+n.toFixed(0);
+}
+
+function calcUpdate(){
+  const price = +document.getElementById('sl-price').value;
+  const dpPct = +document.getElementById('sl-dp').value;
+  const rate  = +document.getElementById('sl-rate').value;
+  const term  = +document.getElementById('sl-term').value;
+  const isLangCn = document.body.classList.contains('lang-cn');
+
+  const dp = price * dpPct / 100;
+  const loan = price - dp;
+  const r = rate / 100 / 12;
+  const n = term * 12;
+  const monthly = r===0 ? loan/n : loan * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
+  const totalInterest = monthly * n - loan;
+  const ltv = Math.round(loan / price * 100);
+
+  document.getElementById('val-price').textContent = '$'+price.toLocaleString();
+  document.getElementById('val-dp').textContent = dpPct+'% · $'+Math.round(dp/1000)+'K';
+  document.getElementById('val-rate').textContent = rate.toFixed(2)+'%';
+  document.getElementById('val-term').textContent = term + (isLangCn ? ' 年' : ' years');
+  document.getElementById('res-monthly').textContent = '$'+Math.round(monthly).toLocaleString();
+  document.getElementById('res-loan').textContent = fmt(loan);
+  document.getElementById('res-total').textContent = fmt(totalInterest);
+  document.getElementById('res-ltv').textContent = ltv+'%';
+}
+
+// scroll animation
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+  });
+},{threshold:.1});
+document.querySelectorAll('.svc-card,.why-card,.testi-card,.proc-step').forEach(el=>{
+  el.style.opacity='0'; el.style.transform='translateY(16px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  obs.observe(el);
+});
+
+calcUpdate();
+</script>
+</body>
+</html>
